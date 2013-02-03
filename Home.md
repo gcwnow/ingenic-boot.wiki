@@ -1,1 +1,33 @@
-Welcome to the ingenic-boot wiki!
+## Building ingenic-boot
+
+These build instructions are for Linux; building on other operating systems is untested.
+
+First make sure you have all build dependencies installed. This includes the standard packages you need to compile (GCC, Make etc) and the libraries `libusb` and `libconfuse`, plus their development packages. Also make sure you have the version control system `git` installed.
+
+To fetch the source and build it, run these commands:
+
+    git clone git://github.com/gcwnow/ingenic-boot.git
+    cd ingenic-boot
+    make 
+
+The script named `ingenic-boot` at the top of the source dir is the most convenient way to use ingenic-boot.
+
+## Images
+
+The images you can flash are the boot image, which includes the master boot record (MBR) and the boot loader (UBIBoot), the kernel image, which is a vfat file system containing the kernel, and the data image, which is an ext4 file system containing the rootfs, pre-installed applications and room for user data to be added later.
+
+You can use the tools from the [imager repository](https://github.com/gcwnow/imager) to create these images.
+
+## Re-flashing the GCW Zero
+
+NOTE: This process will erase all data on the internal SD card of the Zero. If you have valuable data there, make a backup first!
+
+While powering on or rebooting the Zero, hold the SELECT key. This puts the JZ4770 into USB boot mode.
+
+To perform the flashing, run:
+
+    ./ingenic-boot --boot=boot.bin --kernel=kernel.bin --rootfs=data.bin
+
+## Partial re-flash
+
+You can also do a partial re-flash by supplying only one or two of these images to `ingenic-boot`. However, the data partition is resized on the Zero's first boot after reflashing, such that it spans the entire remainder of the SD card. This means that if you reflash the MBR you must reflash the data partition as well and vice versa, otherwise the Zero's kernel will refuse to mount the data partition due to the inconsistent sizes reported. There is also the `--bootloader` option that writes the boot loader but not the MBR, .
