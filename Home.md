@@ -20,7 +20,7 @@ You can use the tools from the [imager repository](https://github.com/gcwnow/ima
 
 ## Re-flashing the GCW Zero
 
-NOTE: This process will erase all data on the internal SD card of the Zero. If you have valuable data there, make a backup first!
+NOTE: This process will **erase all data** on the internal SD card of the Zero. If you have valuable data there, make a backup first!
 
 While powering on or rebooting the Zero, hold the SELECT key. This puts the JZ4770 into USB boot mode.
 
