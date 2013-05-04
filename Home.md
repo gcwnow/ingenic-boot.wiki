@@ -18,6 +18,12 @@ The images you can flash are the boot image, which includes the master boot reco
 
 You can use the tools from the [imager repository](https://github.com/gcwnow/imager) to create these images.
 
+## Select hardware configuration
+
+There are different hardware variants of the GCW Zero: prototypes (PCB v1.1 with 256MB DDR2 SDRAM) and production units (PCB v2.0 with 512MB MDDR SDRAM). The third type (PCB v1.1 with 512MB DDR2 SDRAM) was not released. You can easily see the difference between a prototype and production unit by turning on the Zero: if the green power LED turns on, it's a production unit.
+
+The production variant is the default one, since eventually there will be many more people with a production unit than with a prototype unit. If you have a prototype unit, you must either add `--config=gcw0_v11_ddr2_256mb` to the ingenic-boot command line, or set a new default by changing the symlink `fw/current.cfg` to point to `gcw0_v11_ddr2_256mb.cfg`.
+
 ## Re-flashing the GCW Zero
 
 NOTE: This process will **erase all data** on the internal SD card of the Zero. If you have valuable data there, make a backup first!
