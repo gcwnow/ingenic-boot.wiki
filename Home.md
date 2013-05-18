@@ -36,4 +36,4 @@ To perform the flashing, run:
 
 ## Partial re-flash
 
-You can also do a partial re-flash by supplying only one or two of these images to `ingenic-boot`. However, the data partition is resized on the Zero's first boot after reflashing, such that it spans the entire remainder of the SD card. This means that if you reflash the MBR you must reflash the data partition as well and vice versa, otherwise the Zero's kernel will refuse to mount the data partition due to the inconsistent sizes reported.
+You can also do a partial re-flash by supplying only one or two of these images to `ingenic-boot`. However, the data partition is resized on the Zero's first boot after reflashing, such that it spans the entire remainder of the SD card. This means that if you reflash the MBR you must reflash the data partition as well, otherwise the Zero's kernel will refuse to mount the data partition because the file system on it is larger than the partition that contains it.
