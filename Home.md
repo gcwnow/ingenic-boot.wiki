@@ -14,7 +14,7 @@ The script named `ingenic-boot` at the top of the source dir is the most conveni
 
 ## Images
 
-The images you can flash are the boot image, which includes the master boot record (MBR) and the boot loader (UBIBoot), the kernel image, which is a vfat file system containing the kernel, and the data image, which is an ext4 file system containing the rootfs, pre-installed applications and room for user data to be added later.
+The images you can flash are the master boot record (`mbr.bin`), the boot loader (UBIBoot), the system image (`system.bin`), which is a vfat file system containing the kernel, and the data image, which is an ext4 file system containing the rootfs, pre-installed applications and room for user data to be added later.
 
 You can use the tools from the [imager repository](https://github.com/gcwnow/imager) to create these images.
 
@@ -32,8 +32,8 @@ While powering on or rebooting the Zero, hold the SELECT key. This puts the JZ47
 
 To perform the flashing, run:
 
-    ./ingenic-boot --boot=boot.bin --kernel=kernel.bin --rootfs=data.bin
+    ./ingenic-boot --mbr=mbr.bin --boot=ubiboot-v20_mddr_512mb.bin --system=system.bin --data=data.bin
 
 ## Partial re-flash
 
-You can also do a partial re-flash by supplying only one or two of these images to `ingenic-boot`. However, the data partition is resized on the Zero's first boot after reflashing, such that it spans the entire remainder of the SD card. This means that if you reflash the MBR you must reflash the data partition as well and vice versa, otherwise the Zero's kernel will refuse to mount the data partition due to the inconsistent sizes reported. There is also the `--bootloader` option that writes the boot loader but not the MBR, .
+You can also do a partial re-flash by supplying only one or two of these images to `ingenic-boot`. However, the data partition is resized on the Zero's first boot after reflashing, such that it spans the entire remainder of the SD card. This means that if you reflash the MBR you must reflash the data partition as well and vice versa, otherwise the Zero's kernel will refuse to mount the data partition due to the inconsistent sizes reported.
