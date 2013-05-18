@@ -14,9 +14,9 @@ The script named `ingenic-boot` at the top of the source dir is the most conveni
 
 ## Images
 
-The images you can flash are the master boot record (`mbr.bin`), the boot loader (UBIBoot), the system image (`system.bin`), which is a vfat file system containing the kernel, and the data image, which is an ext4 file system containing the rootfs, pre-installed applications and room for user data to be added later.
+The images you can flash are the master boot record `mbr.bin`, the boot loader `ubiboot-<hwconf>.bin`, the system image `system.bin`, which is a vfat file system containing the kernel, and the data image, which is an ext4 file system containing the rootfs, pre-installed applications and room for user data to be added later.
 
-You can use the tools from the [imager repository](https://github.com/gcwnow/imager) to create these images.
+You can use the tools from the [imager repository](https://github.com/gcwnow/imager) to create the MBR, system and data images.
 
 ## Select hardware configuration
 
