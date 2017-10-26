@@ -2,7 +2,7 @@
 
 These build instructions are for Linux; building on other operating systems is untested.
 
-First make sure you have all build dependencies installed. This includes the standard packages you need to compile (GCC, Make etc) and the libraries "libusb" (package `libusb-1.0-0` on Debian/Ubuntu) and "libconfuse" (package `libconfuse0` on Debian/Ubuntu), plus their development packages. Also make sure you have the version control system `git` installed.
+First make sure you have all build dependencies installed. This includes the standard packages you need to compile (GCC, Make etc) and the libraries "libusb" (package `libusb-1.0-0` on Debian/Ubuntu) and "libconfuse" (package `libconfuse0` or `libconfuse-dev` on Debian/Ubuntu), plus their development packages. Also make sure you have the version control system `git` installed.
 
 To fetch the source and build it, run these commands:
 
